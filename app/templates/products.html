@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Products</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Product Name" required><br><br>
+    <textarea name="desc" placeholder="Description"></textarea><br><br>
+    <input type="text" name="price" placeholder="Price" required><br><br>
+    <button type="submit">Add Product</button>
+</form>
+
+<hr>
+
+<h3>All Products</h3>
+{% for p in products %}
+    <p><b>{{ p.name }}</b> - {{ p.desc }} - {{ p.price }}</p>
+{% endfor %}
+
+{% endblock %}
